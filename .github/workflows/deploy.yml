@@ -27,13 +27,9 @@ jobs:
       run: |
         docker push ${{ secrets.DOCKER_USERNAME }}/myapp:${{ github.sha }}
 
-    - name: Set up kubectl
-      uses: azure/setup-kubectl@v3
-
-    - name: Configure Kubeconfig
+    - name: Verify Minikube
       run: |
-        echo "${{ secrets.KUBECONFIG }}" > kubeconfig
-        export KUBECONFIG=$PWD/kubeconfig
+        kubectl get nodes
 
     - name: Deploy Green Version
       run: |
